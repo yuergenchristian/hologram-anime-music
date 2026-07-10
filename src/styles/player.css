@@ -1,0 +1,101 @@
+.player-card {
+	padding: 30px;
+	display: grid;
+	grid-template-columns: 340px 1fr;
+	gap: 32px;
+	align-items: center;
+}
+
+.disc-zone {
+	display: grid;
+	place-items: center;
+}
+
+.disc-ring {
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	border: 2px solid rgba(124, 231, 255, 0.55);
+	background:
+		radial-gradient(circle, rgba(124, 231, 255, 0.16), transparent 58%),
+		conic-gradient(from 0deg, #ff4b4b, #8cff5f, #45c9ff, #b783ff, #ff4b4b);
+	box-shadow: 0 0 50px rgba(124, 231, 255, 0.24);
+	animation: rotateDisc 12s linear infinite;
+}
+
+.disc-face {
+	width: 170px;
+	height: 170px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	color: #7ce7ff;
+	font-size: 64px;
+	background: #050b16;
+	box-shadow: inset 0 0 28px rgba(124, 231, 255, 0.32);
+}
+
+.track-info h2 {
+	margin-bottom: 8px;
+	font-size: 46px;
+	text-transform: uppercase;
+}
+
+.track-info p {
+	color: rgba(247, 251, 255, 0.66);
+}
+
+.progress-track {
+	width: 100%;
+	height: 12px;
+	margin: 28px 0 20px;
+	border: 1px solid rgba(124, 231, 255, 0.35);
+	background: rgba(124, 231, 255, 0.08);
+	overflow: hidden;
+}
+
+.progress-fill {
+	width: 32%;
+	height: 100%;
+	background: #7ce7ff;
+	box-shadow: 0 0 18px rgba(124, 231, 255, 0.85);
+}
+
+.player-buttons {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.player-buttons button {
+	padding: 13px 22px;
+	color: #f7fbff;
+	background: rgba(124, 231, 255, 0.1);
+	border: 1px solid rgba(124, 231, 255, 0.28);
+	font-weight: 800;
+	text-transform: uppercase;
+	transition: 0.2s;
+}
+
+.player-buttons button:hover {
+	transform: translateY(-3px);
+	border-color: #7ce7ff;
+}
+
+.player-buttons .main-play {
+	color: #04101d;
+	background: #7ce7ff;
+	box-shadow: 0 0 24px rgba(124, 231, 255, 0.55);
+}
+
+@keyframes rotateDisc {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}

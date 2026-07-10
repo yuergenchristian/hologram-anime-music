@@ -1,0 +1,47 @@
+@media (max-width: 980px) {
+	.hero {
+		grid-template-columns: 1fr;
+	}
+
+	.artist-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.player-card {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 720px) {
+	.topbar {
+		flex-direction: column;
+		gap: 18px;
+		align-items: flex-start;
+	}
+
+	.nav-links {
+		flex-wrap: wrap;
+	}
+
+	.hero-panel h2 {
+		font-size: 42px;
+	}
+
+	.artist-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.disc-ring {
+		width: 210px;
+		height: 210px;
+	}
+
+	.disc-face {
+		width: 135px;
+		height: 135px;
+	}
+
+	.track-info h2 {
+		font-size: 34px;
+	}
+}

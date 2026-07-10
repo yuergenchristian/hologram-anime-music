@@ -1,0 +1,126 @@
+.grid-bg {
+	position: fixed;
+	inset: 0;
+	z-index: -3;
+	background:
+		linear-gradient(rgba(124, 231, 255, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(124, 231, 255, 0.04) 1px, transparent 1px),
+		radial-gradient(circle at 20% 20%, rgba(255, 65, 90, 0.26), transparent 28%),
+		radial-gradient(circle at 70% 30%, rgba(40, 160, 255, 0.22), transparent 32%),
+		radial-gradient(circle at 85% 70%, rgba(180, 90, 255, 0.2), transparent 30%),
+		linear-gradient(135deg, #030712, #08111f, #02030a);
+	background-size: 42px 42px, 42px 42px, auto, auto, auto, auto;
+}
+
+.scanline {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		to bottom,
+		rgba(255, 255, 255, 0.04) 0,
+		rgba(255, 255, 255, 0.04) 1px,
+		transparent 1px,
+		transparent 5px
+	);
+	mix-blend-mode: screen;
+	opacity: 0.32;
+}
+
+.artist-section,
+.player-section {
+	width: min(1180px, 92%);
+	margin: 54px auto;
+	position: relative;
+	z-index: 3;
+}
+
+.section-heading {
+	margin-bottom: 22px;
+}
+
+.section-heading h2 {
+	font-size: 38px;
+	text-transform: uppercase;
+}
+
+.artist-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+}
+
+.artist-card {
+	position: relative;
+	min-height: 280px;
+	padding: 22px;
+	color: white;
+	text-align: left;
+	overflow: hidden;
+	transition: 0.25s;
+}
+
+.artist-card::before {
+	content: "";
+	position: absolute;
+	inset: auto -20% -40% -20%;
+	height: 140px;
+	background: currentColor;
+	filter: blur(70px);
+	opacity: 0.22;
+}
+
+.artist-card:hover,
+.artist-card.active {
+	transform: translateY(-8px);
+	border-color: currentColor;
+	box-shadow: 0 0 34px color-mix(in srgb, currentColor 42%, transparent);
+}
+
+.artist-number {
+	display: inline-block;
+	margin-bottom: 26px;
+	color: rgba(255, 255, 255, 0.58);
+	font-weight: 900;
+}
+
+.artist-orb {
+	width: 96px;
+	height: 96px;
+	margin-bottom: 22px;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 34px;
+	font-weight: 900;
+	box-shadow: 0 0 28px currentColor;
+}
+
+.artist-card h3 {
+	margin-bottom: 12px;
+	font-size: 26px;
+	text-transform: uppercase;
+}
+
+.artist-card p {
+	color: rgba(247, 251, 255, 0.68);
+	line-height: 1.6;
+}
+
+.hu-tao {
+	color: #ff4b4b;
+}
+
+.nahida {
+	color: #8cff5f;
+}
+
+.furina {
+	color: #45c9ff;
+}
+
+.citlali {
+	color: #b783ff;
+}
