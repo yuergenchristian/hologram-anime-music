@@ -124,3 +124,46 @@
 .citlali {
 	color: #b783ff;
 }
+
+.arena-bg {
+	position: fixed;
+	inset: 0;
+	z-index: -4;
+	background:
+		linear-gradient(135deg, rgba(3, 7, 18, 0.92), rgba(3, 7, 18, 0.68)),
+		url("/assets/images/backgrounds/hologram-arena.png");
+	background-size: cover;
+	background-position: center;
+	opacity: 0.7;
+}
+
+.brand-icon,
+.hero-panel,
+.status-panel,
+.artist-card,
+.player-card {
+	border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.eyebrow,
+.nav-links a:hover,
+.ghost-button,
+.brand-icon {
+	color: var(--accent);
+}
+
+.primary-button,
+.live-dot {
+	background: var(--accent);
+	box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.ghost-button {
+	border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.artist-card.active {
+	border-color: var(--accent);
+	box-shadow: 0 0 34px var(--accent-glow);
+}

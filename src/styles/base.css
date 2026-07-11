@@ -4,6 +4,11 @@
 	padding: 0;
 }
 
+:root {
+	--accent: #7ce7ff;
+	--accent-glow: rgba(124, 231, 255, 0.55);
+}
+
 html {
 	scroll-behavior: smooth;
 }

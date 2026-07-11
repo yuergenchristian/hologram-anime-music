@@ -1,3 +1,7 @@
+import { tracks } from "./data/tracks.js";
+import { setupAudioPlayer } from "./scripts/audioPlayer.js";
+import { applyTheme } from "./scripts/themeController.js";
+
 import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/hologram.css";
@@ -6,14 +10,27 @@ import "./styles/responsive.css";
 
 const app = document.querySelector("#app");
 
+const artistCardsHTML = tracks.map((track, index) => {
+	return `
+		<button class="artist-card ${track.id} ${index === 0 ? "active" : ""}" data-index="${index}">
+			<span class="artist-number">${track.number}</span>
+			<div class="artist-orb">${track.symbol}</div>
+			<h3>${track.artist}</h3>
+			<p>${track.description}</p>
+		</button>
+	`;
+}).join("");
+
 app.innerHTML = `
 	<div class="site-shell">
+		<div class="arena-bg"></div>
 		<div class="scanline"></div>
 		<div class="grid-bg"></div>
 		
 		<header class="topbar">
 			<div class="brand">
 				<span class="brand-icon">◇</span>
+				
 				<div>
 					<p class="eyebrow">GTV Hologram System</p>
 					<h1>Anime Music Terminal</h1>
@@ -58,17 +75,17 @@ app.innerHTML = `
 					
 					<div>
 						<span>Tracks</span>
-						<strong>04</strong>
+						<strong>${String(tracks.length).padStart(2, "0")}</strong>
 					</div>
 					
 					<div>
 						<span>Signal</span>
-						<strong>Online</strong>
+						<strong id="signalStatus">Online</strong>
 					</div>
 					
 					<div>
 						<span>Theme</span>
-						<strong>Neon Arena</strong>
+						<strong id="themeStatus">${tracks[0].artist}</strong>
 					</div>
 				</div>
 			</section>
@@ -81,60 +98,52 @@ app.innerHTML = `
 			</div>
 			
 			<div class="artist-grid">
-				<button class="artist-card hu-tao active">
-					<span class="artist-number">01</span>
-					<div class="artist-orb">胡</div>
-					<h3>Hu Tao</h3>
-					<p>Fire ghost rhythm with red glitch energy.</p>
-				</button>
-				
-				<button class="artist-card nahida">
-					<span class="artist-number">02</span>
-					<div class="artist-orb">纳</div>
-					<h3>Nahida</h3>
-					<p>Digital nature pulse with green dream signals.</p>
-				</button>
-				
-				<button class="artist-card furina">
-					<span class="artist-number">03</span>
-					<div class="artist-orb">水</div>
-					<h3>Furina</h3>
-					<p>Blue stage performance with water DJ energy.</p>
-				</button>
-				
-				<button class="artist-card citlali">
-					<span class="artist-number">04</span>
-					<div class="artist-orb">星</div>
-					<h3>Citlali</h3>
-					<p>Purple dream frequency with sleepy starlight.</p>
-				</button>
+				${artistCardsHTML}
 			</div>
 		</section>
 		
 		<section class="player-section" id="player">
 			<div class="player-card">
 				<div class="disc-zone">
-					<div class="disc-ring">
-						<div class="disc-face">♪</div>
+					<div class="disc-ring" id="discRing">
+						<div class="disc-face">
+							<img id="discImage" src="${tracks[0].image}" alt="${tracks[0].artist}" />
+							<span id="discFallback">${tracks[0].symbol}</span>
+						</div>
 					</div>
 				</div>
 				
 				<div class="track-info">
 					<p class="eyebrow">Current Track</p>
-					<h2>Ghost Flame Signal</h2>
-					<p>Hu Tao.exe</p>
+					<h2 id="trackTitle">${tracks[0].title}</h2>
+					<p id="trackArtist">${tracks[0].alias}</p>
+
+					<audio id="audioPlayer" preload="metadata"></audio>
+
+					<div class="time-row">
+						<span id="currentTime">0:00</span>
+						<span id="duration">0:00</span>
+					</div>
 					
-					<div class="progress-track">
-						<div class="progress-fill"></div>
+					<div class="progress-track" id="progressTrack">
+						<div class="progress-fill" id="progressFill"></div>
 					</div>
 					
 					<div class="player-buttons">
-						<button>Prev</button>
-						<button class="main-play">Play</button>
-						<button>Next</button>
+						<button id="prevBtn">Prev</button>
+						<button id="playBtn" class="main-play">Play</button>
+						<button id="nextBtn">Next</button>
+					</div>
+
+					<div class="volume-control">
+						<span>Volume</span>
+						<input id="volumeSlider" type="range" min="0" max="100" value="80" />
 					</div>
 				</div>
 			</div>
 		</section>
 	</div>
 `;
+
+applyTheme(tracks[0]);
+setupAudioPlayer(tracks);
