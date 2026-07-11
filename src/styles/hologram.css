@@ -53,8 +53,8 @@
 
 .artist-card {
 	position: relative;
-	min-height: 280px;
-	padding: 22px;
+	min-height: 340px;
+	padding: 24px;
 	color: white;
 	text-align: left;
 	overflow: hidden;
@@ -83,19 +83,6 @@
 	margin-bottom: 26px;
 	color: rgba(255, 255, 255, 0.58);
 	font-weight: 900;
-}
-
-.artist-orb {
-	width: 96px;
-	height: 96px;
-	margin-bottom: 22px;
-	border: 1px solid currentColor;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	font-size: 34px;
-	font-weight: 900;
-	box-shadow: 0 0 28px currentColor;
 }
 
 .artist-card h3 {
@@ -165,4 +152,206 @@
 .artist-card.active {
 	border-color: var(--accent);
 	box-shadow: 0 0 34px var(--accent-glow);
+}
+
+.particle-field {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.particle-field span {
+	position: absolute;
+	bottom: -20px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 18px var(--accent-glow);
+	opacity: 0.75;
+	animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+	0% {
+		transform: translateY(0) translateX(0);
+		opacity: 0;
+	}
+
+	12% {
+		opacity: 0.8;
+	}
+
+	100% {
+		transform: translateY(-110vh) translateX(42px);
+		opacity: 0;
+	}
+}
+
+.glitch-title {
+	position: relative;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.7;
+}
+
+.glitch-title::before {
+	color: #ff4b4b;
+	transform: translate(3px, 0);
+	clip-path: inset(0 0 52% 0);
+	animation: glitchShift 2.8s infinite steps(2, end);
+}
+
+.glitch-title::after {
+	color: #45c9ff;
+	transform: translate(-3px, 0);
+	clip-path: inset(48% 0 0 0);
+	animation: glitchShift 2.2s infinite steps(2, end) reverse;
+}
+
+@keyframes glitchShift {
+	0%, 88%, 100% {
+		transform: translate(0, 0);
+	}
+
+	90% {
+		transform: translate(5px, -2px);
+	}
+
+	92% {
+		transform: translate(-4px, 2px);
+	}
+
+	94% {
+		transform: translate(3px, 1px);
+	}
+}
+
+.hud-corners {
+	position: absolute;
+	inset: 12px;
+	pointer-events: none;
+}
+
+.hud-corners span {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	border-color: currentColor;
+	opacity: 0.9;
+}
+
+.hud-corners span:nth-child(1) {
+	top: 0;
+	left: 0;
+	border-top: 2px solid;
+	border-left: 2px solid;
+}
+
+.hud-corners span:nth-child(2) {
+	top: 0;
+	right: 0;
+	border-top: 2px solid;
+	border-right: 2px solid;
+}
+
+.hud-corners span:nth-child(3) {
+	bottom: 0;
+	left: 0;
+	border-bottom: 2px solid;
+	border-left: 2px solid;
+}
+
+.hud-corners span:nth-child(4) {
+	right: 0;
+	bottom: 0;
+	border-right: 2px solid;
+	border-bottom: 2px solid;
+}
+
+.artist-image-frame {
+	position: relative;
+	width: 118px;
+	height: 118px;
+	margin-bottom: 22px;
+	border: 1px solid currentColor;
+	border-radius: 28px;
+	overflow: hidden;
+	background: rgba(0, 0, 0, 0.35);
+	box-shadow: 0 0 32px currentColor;
+}
+
+.artist-image-frame img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 2;
+	transition: 0.3s;
+}
+
+.artist-image-fallback {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: currentColor;
+	font-size: 42px;
+	font-weight: 900;
+}
+
+.artist-card:hover .artist-image-frame img,
+.artist-card.active .artist-image-frame img {
+	transform: scale(1.08);
+}
+
+.artist-card.active .artist-image-frame {
+	animation: activePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes activePulse {
+	0%, 100% {
+		box-shadow: 0 0 24px currentColor;
+	}
+
+	50% {
+		box-shadow: 0 0 52px currentColor;
+	}
+}
+
+.artist-scan-text {
+	position: absolute;
+	right: 18px;
+	bottom: 16px;
+	color: rgba(255, 255, 255, 0.42);
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+}
+
+.artist-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		120deg,
+		transparent 0%,
+		rgba(255, 255, 255, 0.12) 46%,
+		transparent 52%
+	);
+	transform: translateX(-120%);
+	transition: 0.45s;
+}
+
+.artist-card:hover::after {
+	transform: translateX(120%);
 }

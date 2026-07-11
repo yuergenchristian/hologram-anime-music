@@ -1,6 +1,7 @@
 import { tracks } from "./data/tracks.js";
 import { setupAudioPlayer } from "./scripts/audioPlayer.js";
 import { applyTheme } from "./scripts/themeController.js";
+import { setupVisualEffects } from "./scripts/visualizer.js";
 
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -13,10 +14,24 @@ const app = document.querySelector("#app");
 const artistCardsHTML = tracks.map((track, index) => {
 	return `
 		<button class="artist-card ${track.id} ${index === 0 ? "active" : ""}" data-index="${index}">
+			<div class="hud-corners">
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+			
 			<span class="artist-number">${track.number}</span>
-			<div class="artist-orb">${track.symbol}</div>
+			
+			<div class="artist-image-frame">
+				<img src="${track.image}" alt="${track.artist}" />
+				<div class="artist-image-fallback">${track.symbol}</div>
+			</div>
+			
 			<h3>${track.artist}</h3>
 			<p>${track.description}</p>
+			
+			<div class="artist-scan-text">${track.alias}</div>
 		</button>
 	`;
 }).join("");
@@ -26,6 +41,7 @@ app.innerHTML = `
 		<div class="arena-bg"></div>
 		<div class="scanline"></div>
 		<div class="grid-bg"></div>
+		<div class="particle-field" id="particleField"></div>
 		
 		<header class="topbar">
 			<div class="brand">
@@ -48,7 +64,9 @@ app.innerHTML = `
 			<section class="hero-panel">
 				<p class="eyebrow">Now Initializing</p>
 				
-				<h2>Four songs. Four signals. One hologram stage.</h2>
+				<h2 class="glitch-title" data-text="Four songs. Four signals. One hologram stage.">
+					Four songs. Four signals. One hologram stage.
+				</h2>
 				
 				<p class="hero-description">
 					A game UI inspired anime music website featuring rotating artist profiles,
@@ -147,3 +165,4 @@ app.innerHTML = `
 
 applyTheme(tracks[0]);
 setupAudioPlayer(tracks);
+setupVisualEffects();
