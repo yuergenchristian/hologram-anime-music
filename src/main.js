@@ -42,6 +42,12 @@ app.innerHTML = `
 		<div class="scanline"></div>
 		<div class="grid-bg"></div>
 		<div class="particle-field" id="particleField"></div>
+
+		<aside class="side-hud">
+			<span>GTV-04</span>
+			<div></div>
+			<span>NEON SIGNAL ONLINE</span>
+		</aside>
 		
 		<header class="topbar">
 			<div class="brand">
@@ -62,7 +68,12 @@ app.innerHTML = `
 		
 		<main class="hero">
 			<section class="hero-panel">
+				<div class="panel-lines"></div>
+
+				<div class="hero-kicker-row">
 				<p class="eyebrow">Now Initializing</p>
+					<span>ACCESS LEVEL: LISTENER</span>
+				</div>
 				
 				<h2 class="glitch-title" data-text="Four songs. Four signals. One hologram stage.">
 					Four songs. Four signals. One hologram stage.
@@ -72,6 +83,13 @@ app.innerHTML = `
 					A game UI inspired anime music website featuring rotating artist profiles,
 					neon panels, local music playback, and animated hologram effects.
 				</p>
+
+				<div class="command-chips">
+					<span>LOCAL AUDIO</span>
+					<span>CHARACTER THEME</span>
+					<span>ROTATING DISC</span>
+					<span>HUD INTERFACE</span>
+				</div>
 				
 				<div class="hero-actions">
 					<a href="#artists" class="primary-button">Enter Terminal</a>
@@ -106,13 +124,23 @@ app.innerHTML = `
 						<strong id="themeStatus">${tracks[0].artist}</strong>
 					</div>
 				</div>
+
+				<div class="system-log">
+					<p>> Audio core connected</p>
+					<p>> Hologram layer stable</p>
+					<p>> Awaiting character signal</p>
+				</div>
 			</section>
 		</main>
 		
 		<section class="artist-section" id="artists">
-			<div class="section-heading">
-				<p class="eyebrow">Character Signals</p>
-				<h2>Select Artist Profile</h2>
+			<div class="section-heading advanced-heading">
+				<div>
+					<p class="eyebrow">Character Signals</p>
+					<h2>Select Artist Profile</h2>
+				</div>
+
+				<span>04 AVAILABLE UNITS</span>
 			</div>
 			
 			<div class="artist-grid">
@@ -121,7 +149,22 @@ app.innerHTML = `
 		</section>
 		
 		<section class="player-section" id="player">
+			<div class="section-heading advanced-heading">
+				<div>
+					<p class="eyebrow">Music Console</p>
+					<h2>Playback Terminal</h2>
+				</div>
+
+				<span>MANUAL CONTROL ENABLED</span>
+			</div>
+
 			<div class="player-card">
+				<div class="player-decoration">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+
 				<div class="disc-zone">
 					<div class="disc-ring" id="discRing">
 						<div class="disc-face">
@@ -132,11 +175,35 @@ app.innerHTML = `
 				</div>
 				
 				<div class="track-info">
-					<p class="eyebrow">Current Track</p>
-					<h2 id="trackTitle">${tracks[0].title}</h2>
-					<p id="trackArtist">${tracks[0].alias}</p>
+					<div class="track-header">
+						<div>
+							<p class="eyebrow">Current Track</p>
+							<h2 id="trackTitle">${tracks[0].title}</h2>
+							<p id="trackArtist">${tracks[0].alias}</p>
+						</div>
+
+						<div class="track-badge">
+							<span>ACTIVE</span>
+							<strong>ON AIR</strong>
+						</div>
+					</div>
 
 					<audio id="audioPlayer" preload="metadata"></audio>
+
+					<div class="waveform">
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
 
 					<div class="time-row">
 						<span id="currentTime">0:00</span>
