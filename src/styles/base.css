@@ -41,4 +41,5 @@ a {
 	min-height: 100vh;
 	padding-bottom: 48px;
 	overflow: hidden;
+	isolation: isolate;
 }
