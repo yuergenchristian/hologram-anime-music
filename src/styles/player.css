@@ -343,3 +343,143 @@
 .disc-ring.is-playing::after {
 	animation-play-state: running;
 }
+
+.player-card {
+	grid-template-columns: 300px minmax(0, 1fr) 300px
+}
+
+.queue-panel {
+	position: relative;
+	z-index: 2;
+	padding: 20px;
+	border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+	background:
+		linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent),
+		rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 0 28px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.queue-header {
+	margin-bottom: 18px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.queue-header h3 {
+	font-size: 24px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.queue-header > span {
+	min-width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+	color: var(--accent);
+	font-weight: 900;
+	box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.queue-list {
+	display: grid;
+	gap: 12px;
+}
+
+.queue-item {
+	position: relative;
+	width: 100%;
+	padding: 14px;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 12px;
+	align-items: center;
+	color: rgba(247, 251, 255, 0.72);
+	text-align: left;
+	border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+	background: rgba(255, 255, 255, 0.035);
+	overflow: hidden;
+	transition: 0.2s;
+}
+
+.queue-item::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+	opacity: 0;
+	transition: 0.2s;
+}
+
+.queue-item:hover,
+.queue-item.active {
+	transform: translateX(4px);
+	border-color: var(--accent);
+	color: #ffffff;
+}
+
+.queue-item:hover::before,
+.queue-item.active::before {
+	opacity: 1;
+}
+
+.queue-number,
+.queue-info,
+.queue-signal {
+	position: relative;
+	z-index: 2;
+}
+
+.queue-number {
+	width: 34px;
+	height: 34px;
+	display: grid;
+	place-items: center;
+	border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+	color: var(--accent);
+	font-size: 13px;
+	font-weight: 900;
+}
+
+.queue-info strong {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.queue-info small {
+	color: rgba(247, 251, 255, 0.48);
+	font-size: 12px;
+}
+
+.queue-signal {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: 1px solid var(--accent);
+	box-shadow: 0 0 12px var(--accent-glow);
+	opacity: 0.35;
+}
+
+.queue-item.active .queue-signal {
+	background: var(--accent);
+	opacity: 1;
+	animation: queuePulse 1.2s infinite ease-in-out;
+}
+
+@keyframes queuePulse {
+	0%, 100% {
+		transform: scale(1);
+		box-shadow: 0 0 12px var(--accent-glow);
+	}
+
+	50% {
+		transform: scale(1.35);
+		box-shadow: 0 0 24px var(--accent-glow);
+	}
+}

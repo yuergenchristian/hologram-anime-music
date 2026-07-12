@@ -18,6 +18,7 @@ export function setupAudioPlayer(tracks) {
 	const duration = document.querySelector("#duration");
 	const volumeSlider = document.querySelector("#volumeSlider");
 	const artistCards = document.querySelectorAll(".artist-card");
+	const queueItems = document.querySelectorAll(".queue-item");
 	const signalStatus = document.querySelector("#signalStatus");
 	const systemLog = document.querySelector("#systemLog");
 	const waveform = document.querySelector("#waveform");
@@ -73,7 +74,10 @@ export function setupAudioPlayer(tracks) {
 
 	function updateActiveCard() {
 		artistCards.forEach((card) => card.classList.remove("active"));
+		queueItems.forEach((item) => item.classList.remove("active"));
+
 		artistCards[currentIndex].classList.add("active");
+		queueItems[currentIndex].classList.add("active");
 	}
 
 	function loadTrack(index) {
@@ -184,6 +188,19 @@ export function setupAudioPlayer(tracks) {
 		}
 
 		return randomIndex;
+	}
+
+	function selectTrack(index, shouldScrollToPlayer = true) {
+		currentIndex = index;
+
+		loadTrack(currentIndex);
+		playTrack();
+
+		if (shouldScrollToPlayer) {
+			document.querySelector("#player").scrollIntoView({
+				behavior: "smooth"
+			});
+		}
 	}
 
 	function nextTrack() {
@@ -321,14 +338,16 @@ export function setupAudioPlayer(tracks) {
 
 	artistCards.forEach((card) => {
 		card.addEventListener("click", () => {
-			currentIndex = Number(card.dataset.index);
+			const selectedIndex = Number(card.dataset.index);
+			selectTrack(selectedIndex, true);
+		});
+	});
 
-			loadTrack(currentIndex);
-			playTrack();
-
-			document.querySelector("#player").scrollIntoView({
-				behavior: "smooth"
-			});
+	queueItems.forEach((item) => {
+		item.addEventListener("click", () => {
+			const selectedIndex = Number(item.dataset.index);
+			selectTrack(selectedIndex, false);
+			addLog(`Queue selected: ${tracks[selectedIndex].title}`);
 		});
 	});
 

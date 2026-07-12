@@ -36,6 +36,21 @@ const artistCardsHTML = tracks.map((track, index) => {
 	`;
 }).join("");
 
+const queueItemsHTML = tracks.map((track, index) => {
+	return `
+		<button class="queue-item ${index === 0 ? "active" : ""}" data-index="${index}">
+			<span class="queue-number">${track.number}</span>
+			
+			<div class="queue-info">
+				<strong>${track.title}</strong>
+				<small>${track.alias}</small>
+			</div>
+			
+			<span class="queue-signal"></span>
+		</button>
+	`;
+}).join("");
+
 app.innerHTML = `
 	<div class="site-shell">
 		<div class="arena-bg"></div>
@@ -231,6 +246,21 @@ app.innerHTML = `
 						<input id="volumeSlider" type="range" min="0" max="100" value="80" />
 					</div>
 				</div>
+
+				<aside class="queue-panel">
+					<div class="queue-header">
+						<div>
+							<p class="eyebrow">Playlist Queue</p>
+							<h3>Signal List</h3>
+						</div>
+
+						<span>${String(tracks.length).padStart(2, "0")}</span>
+					</div>
+
+					<div class="queue-list" id="queueList">
+						${queueItemsHTML}
+					</div>
+				</aside>
 			</div>
 		</section>
 	</div>
