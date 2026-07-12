@@ -10,6 +10,8 @@ export function setupAudioPlayer(tracks) {
 	const playBtn = document.querySelector("#playBtn");
 	const prevBtn = document.querySelector("#prevBtn");
 	const nextBtn = document.querySelector("#nextBtn");
+	const shuffleBtn = document.querySelector("#shuffleBtn");
+	const repeatBtn = document.querySelector("#repeatBtn");
 	const progressTrack = document.querySelector("#progressTrack");
 	const progressFill = document.querySelector("#progressFill");
 	const currentTime = document.querySelector("#currentTime");
@@ -17,9 +19,42 @@ export function setupAudioPlayer(tracks) {
 	const volumeSlider = document.querySelector("#volumeSlider");
 	const artistCards = document.querySelectorAll(".artist-card");
 	const signalStatus = document.querySelector("#signalStatus");
+	const systemLog = document.querySelector("#systemLog");
+	const waveform = document.querySelector("#waveform");
+	const playerModeLabel = document.querySelector("#playerModeLabel");
+	const playerStatus = document.querySelector("#playerStatus");
 
 	let currentIndex = 0;
 	let isPlaying = false;
+	let isShuffle = false;
+	let isRepeat = false;
+
+	function addLog(message) {
+		if (!systemLog) {
+			return;
+		}
+
+		const logItem = document.createElement("p");
+		logItem.textContent = `> ${message}`;
+
+		systemLog.prepend(logItem);
+
+		const logItems = systemLog.querySelectorAll("p");
+
+		if (logItems.length > 5) {
+			logItems[logItems.length - 1].remove();
+		}
+	}
+
+	function setPlayerStatus(mode, status) {
+		if (playerModeLabel) {
+			playerModeLabel.textContent = mode;
+		}
+
+		if (playerStatus) {
+			playerStatus.textContent = status;
+		}
+	}
 
 	function formatTime(seconds) {
 		if (Number.isNaN(seconds)) {
@@ -60,35 +95,73 @@ export function setupAudioPlayer(tracks) {
 
 		applyTheme(track);
 		updateActiveCard();
+		setPlayerStatus("READY", "STANDBY");
 
 		if (signalStatus) {
 			signalStatus.textContent = `${track.artist} Ready`;
 		}
+
+		addLog(`${track.artist} signal loaded`);
+	}
+
+	function activatePlayingVisuals() {
+		discRing.classList.add("is-playing");
+		waveform.classList.remove("is-paused");
+	}
+
+	function deactivatePlayingVisuals() {
+		discRing.classList.remove("is-playing");
+		waveform.classList.add("is-paused");
 	}
 
 	function playTrack() {
 		audioPlayer.play()
 			.then(() => {
+				const track = tracks[currentIndex];
+
 				isPlaying = true;
 				playBtn.textContent = "Pause";
-				discRing.classList.add("is-playing");
+
+				activatePlayingVisuals();
+				setPlayerStatus("ACTIVE", "ON AIR");
+
+				if (signalStatus) {
+					signalStatus.textContent = `${track.artist} Playing`;
+				}
+
+				addLog(`Now playing ${track.title}`);
 			})
 			.catch(() => {
 				isPlaying = false;
 				playBtn.textContent = "Play";
 
+				deactivatePlayingVisuals();
+				setPlayerStatus("ERROR", "NO AUDIO");
+
 				if (signalStatus) {
 					signalStatus.textContent = "Audio Blocked / Missing File";
 				}
+
+				addLog("Audio failed. Check file path or browser permission");
 			});
 	}
 
 	function pauseTrack() {
+		const track = tracks[currentIndex];
+
 		audioPlayer.pause();
 
 		isPlaying = false;
 		playBtn.textContent = "Play";
-		discRing.classList.remove("is-playing");
+
+		deactivatePlayingVisuals();
+		setPlayerStatus("PAUSED", "STANDBY");
+
+		if (signalStatus) {
+			signalStatus.textContent = `${track.artist} Paused`;
+		}
+
+		addLog(`${track.artist} playback paused`);
 	}
 
 	function togglePlay() {
@@ -99,11 +172,29 @@ export function setupAudioPlayer(tracks) {
 		}
 	}
 
-	function nextTrack() {
-		currentIndex++;
+	function getRandomTrackIndex() {
+		if (tracks.length <= 1) {
+			return currentIndex;
+		}
 
-		if (currentIndex >= tracks.length) {
-			currentIndex = 0;
+		let randomIndex = currentIndex;
+
+		while (randomIndex === currentIndex) {
+			randomIndex = Math.floor(Math.random() * tracks.length);
+		}
+
+		return randomIndex;
+	}
+
+	function nextTrack() {
+		if (isShuffle) {
+			currentIndex = getRandomTrackIndex();
+		} else {
+			currentIndex++;
+
+			if (currentIndex >= tracks.length) {
+				currentIndex = 0;
+			}
 		}
 
 		loadTrack(currentIndex);
@@ -135,25 +226,94 @@ export function setupAudioPlayer(tracks) {
 	function seekTrack(event) {
 		const trackWidth = progressTrack.clientWidth;
 		const clickPosition = event.offsetX;
-		const duration = audioPlayer.duration;
+		const trackDuration = audioPlayer.duration;
 
-		if (!Number.isNaN(duration)) {
-			audioPlayer.currentTime = (clickPosition / trackWidth) * duration;
+		if (!Number.isNaN(trackDuration)) {
+			audioPlayer.currentTime = (clickPosition / trackWidth) * trackDuration;
 		}
 	}
 
 	function changeVolume() {
 		audioPlayer.volume = volumeSlider.value / 100;
+		addLog(`Volume set to ${volumeSlider.value}%`);
+	}
+
+	function toggleShuffle() {
+		isShuffle = !isShuffle;
+
+		shuffleBtn.classList.toggle("is-active", isShuffle);
+
+		if (isShuffle) {
+			addLog("Shuffle mode enabled");
+		} else {
+			addLog("Shuffle mode disabled");
+		}
+	}
+
+	function toggleRepeat() {
+		isRepeat = !isRepeat;
+
+		repeatBtn.classList.toggle("is-active", isRepeat);
+
+		if (isRepeat) {
+			addLog("Repeat mode enabled");
+		} else {
+			addLog("Repeat mode disabled");
+		}
+	}
+
+	function handleTrackEnd() {
+		if (isRepeat) {
+			audioPlayer.currentTime = 0;
+			playTrack();
+			addLog("Repeating current track");
+			return;
+		}
+
+		nextTrack();
+	}
+
+	function handleKeyboard(event) {
+		const focusedElement = document.activeElement;
+		const isTyping = focusedElement.tagName === "INPUT" || focusedElement.tagName === "TEXTAREA";
+
+		if (isTyping) {
+			return;
+		}
+
+		if (event.code === "Space") {
+			event.preventDefault();
+			togglePlay();
+		}
+
+		if (event.code === "ArrowRight") {
+			nextTrack();
+		}
+
+		if (event.code === "ArrowLeft") {
+			prevTrack();
+		}
+
+		if (event.key.toLowerCase() === "s") {
+			toggleShuffle();
+		}
+
+		if (event.key.toLowerCase() === "r") {
+			toggleRepeat();
+		}
 	}
 
 	playBtn.addEventListener("click", togglePlay);
 	nextBtn.addEventListener("click", nextTrack);
 	prevBtn.addEventListener("click", prevTrack);
+	shuffleBtn.addEventListener("click", toggleShuffle);
+	repeatBtn.addEventListener("click", toggleRepeat);
 	progressTrack.addEventListener("click", seekTrack);
 	volumeSlider.addEventListener("input", changeVolume);
+	document.addEventListener("keydown", handleKeyboard);
 
 	audioPlayer.addEventListener("timeupdate", updateProgress);
-	audioPlayer.addEventListener("ended", nextTrack);
+	audioPlayer.addEventListener("ended", handleTrackEnd);
 
 	discImage.addEventListener("error", () => {
 		discImage.classList.add("is-hidden");
@@ -174,4 +334,5 @@ export function setupAudioPlayer(tracks) {
 
 	audioPlayer.volume = volumeSlider.value / 100;
 	loadTrack(currentIndex);
+	addLog("Keyboard shortcuts enabled");
 }

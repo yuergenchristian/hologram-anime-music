@@ -312,3 +312,34 @@
 		opacity: 0.9;
 	}
 }
+
+.shortcut-hint {
+	margin-top: 14px;
+	color: rgba(247, 251, 255, 0.46);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+}
+
+.player-buttons button.is-active {
+	color: #04101d;
+	background: var(--accent);
+	border-color: var(--accent);
+	box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.waveform.is-paused span {
+	animation-play-state: paused;
+	opacity: 0.25;
+	transform: scaleY(0.25);
+}
+
+.disc-ring::before,
+.disc-ring::after {
+	animation-play-state: paused;
+}
+
+.disc-ring.is-playing::before,
+.disc-ring.is-playing::after {
+	animation-play-state: running;
+}

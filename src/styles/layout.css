@@ -315,3 +315,24 @@
 .player-section {
 	scroll-margin-top: 30px;
 }
+
+.system-log {
+	max-height: 170px;
+	overflow: hidden;
+}
+
+.system-log p {
+	animation: logEntry 0.25s ease-out;
+}
+
+@keyframes logEntry {
+	from {
+		transform: translateX(-10px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}

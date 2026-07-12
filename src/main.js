@@ -125,7 +125,7 @@ app.innerHTML = `
 					</div>
 				</div>
 
-				<div class="system-log">
+				<div class="system-log" id="systemLog">
 					<p>> Audio core connected</p>
 					<p>> Hologram layer stable</p>
 					<p>> Awaiting character signal</p>
@@ -183,14 +183,14 @@ app.innerHTML = `
 						</div>
 
 						<div class="track-badge">
-							<span>ACTIVE</span>
-							<strong>ON AIR</strong>
+							<span id="playerModeLabel">READY</span>
+							<strong id="playerStatus">STANDBY</strong>
 						</div>
 					</div>
 
 					<audio id="audioPlayer" preload="metadata"></audio>
 
-					<div class="waveform">
+					<div class="waveform is-paused" id="waveform">
 						<span></span>
 						<span></span>
 						<span></span>
@@ -218,7 +218,13 @@ app.innerHTML = `
 						<button id="prevBtn">Prev</button>
 						<button id="playBtn" class="main-play">Play</button>
 						<button id="nextBtn">Next</button>
+						<button id="shuffleBtn">Shuffle</button>
+						<button id="repeatBtn">Repeat</button>
 					</div>
+
+					<p class="shortcut-hint">
+						Space: Play/Pause • ← Previous • → Next • S: Shuffle • R: Repeat
+					</p>
 
 					<div class="volume-control">
 						<span>Volume</span>
