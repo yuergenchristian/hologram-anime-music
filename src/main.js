@@ -243,8 +243,7 @@ app.innerHTML = `
 
 					<div class="volume-control">
 						<span>Volume</span>
-						<input id="volumeSlider" type="range" min="0" max="100" value="30
-						" />
+						<input id="volumeSlider" type="range" min="0" max="100" value="30" />
 					</div>
 				</div>
 
