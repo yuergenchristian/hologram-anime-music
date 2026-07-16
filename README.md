@@ -6,7 +6,7 @@ This project features a hologram/game UI style music terminal with animated visu
 
 ## Live Demo
 
-https://yuergenchristian.github.io/hologram-anime-music/
+### [Hologram Anime Music Website](https://yuergenchristian.github.io/hologram-anime-music/)
 
 ## Preview
 
@@ -93,3 +93,22 @@ hologram-anime-music/
 	vite.config.js
 	README.md
 ```
+
+---
+
+## Asset Credits
+
+| Asset | Source / Credit | Notes |
+| --- | --- | --- |
+| Background image | Temporary/local project asset | Replace or credit properly before public use |
+| Character images | Temporary/local project assets | Replace or credit properly before public use |
+| Music files | Temporary/local test audio | Use original, royalty-free, or properly licensed audio |
+| Favicon | Custom SVG made for this project | Created inside the project |
+
+---
+
+## ⚠️Warning!
+
+Some images or audio files used during development are temporary placeholder assets.
+
+Before using this project publicly, replace them with original, royalty-free, or properly licensed assets.
